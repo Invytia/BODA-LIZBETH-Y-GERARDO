@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boda de Yanira e Ivan · 03.04.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Pinyon+Script&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+    --royal:#1F3A78; --night:#0E1A3D; --red:#8E1B2C; --red-dark:#5E0F1D;
+    --gold:#C29B4E; --gold-light:#F0D999; --gold-dark:#856225;
+    --cream:#FBF6EA; --paper:#FFFDF6; --text:#27304A;
+    --font-title:'Playfair Display',serif; --font-hero:'Cormorant Garamond',serif;
+    --font-script:'Great Vibes',cursive; --font-body:'Lora',serif;
+    --grain:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    /* Salón de baile: resplandor dorado sobre azul noche */
+    --ballroom:radial-gradient(ellipse at 50% 12%, rgba(240,217,153,.28), transparent 45%), radial-gradient(ellipse at 50% 110%, rgba(142,27,44,.55), transparent 55%), linear-gradient(180deg,#1F3A78 0%,#0E1A3D 70%,#0A1230 100%);
+}
+html{font-size:112.5%;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background-color:var(--night);background-image:var(--grain),var(--ballroom);background-attachment:fixed;color:var(--text);font-family:var(--font-body);overflow-x:hidden;}
+body.locked{overflow:hidden;height:100vh;}
+
+/* ===== EFECTOS ===== */
+.shine-text,.shine-light{background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shimmer 6s linear infinite;}
+.shine-text{background-image:linear-gradient(110deg,var(--gold-dark) 0%,var(--gold) 22%,#E9CC85 40%,var(--gold-dark) 62%,var(--gold) 100%);}
+.shine-light{background-image:linear-gradient(110deg,#fff 0%,var(--gold-light) 25%,#fff 45%,var(--gold-light) 70%,#fff 100%);}
+/* Aire para que las letras cursivas no se corten con el degradado */
+.shine-text,.shine-light{padding:.12em .24em;line-height:1.3;overflow-wrap:normal;}
+@keyframes shimmer{0%{background-position:250% center;}100%{background-position:-250% center;}}
+.float-subtle{animation:floatSubtle 5s ease-in-out infinite;}
+@keyframes floatSubtle{0%,100%{translate:0 0;}50%{translate:0 -8px;}}
+
+.fade-in,.from-left,.from-right,.zoom-in{opacity:0;filter:blur(8px);transition:opacity 1.3s cubic-bezier(.2,.8,.2,1),transform 1.3s cubic-bezier(.2,.8,.2,1),filter 1.3s cubic-bezier(.2,.8,.2,1);}
+.fade-in{transform:translateY(45px) scale(.96);}
+.from-left{transform:translateX(-60px);}
+.from-right{transform:translateX(60px);}
+.zoom-in{transform:scale(.8);}
+.fade-in.visible,.from-left.visible,.from-right.visible,.zoom-in.visible{opacity:1;transform:none;filter:blur(0);}
+
+.rose{display:block;margin:0 auto;width:92px;height:118px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25)) drop-shadow(0 0 14px rgba(240,217,153,.55));}
+
+/* ===== SOBRE Y TARJETA ===== */
+#envelope-screen{position:fixed;inset:0;height:100vh;height:100dvh;background-color:var(--night);background-image:linear-gradient(rgba(14,26,61,.35),rgba(14,26,61,.55)),url('assets/entrada.jpg'),var(--ballroom);background-size:cover;background-position:center;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.3s ease,visibility 1.3s ease;}
+.envelope-wrapper{position:relative;width:340px;height:230px;z-index:2;cursor:pointer;perspective:1000px;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s ease;animation:floatSubtle 4s ease-in-out infinite;}
+.envelope-wrapper:hover{scale:1.05;}
+.envelope-body{position:absolute;inset:0;border-radius:6px;background-color:var(--red-dark);background-image:var(--grain);box-shadow:0 25px 60px rgba(0,0,0,.6),0 0 40px rgba(240,217,153,.18);}
+.envelope-front{position:absolute;inset:0;z-index:3;pointer-events:none;border-left:170px solid #8E1B2C;border-right:170px solid #8E1B2C;border-bottom:120px solid #76162A;border-top:110px solid transparent;}
+.envelope-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-top:130px solid #A62438;transform-origin:top;transition:transform .9s cubic-bezier(.6,-.28,.735,.045);z-index:4;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35));}
+.flap-mono{position:absolute;top:-124px;left:-110px;width:220px;display:flex;align-items:baseline;justify-content:center;gap:9px;font-family:'Pinyon Script',var(--font-script);font-size:3.9rem;line-height:1.25;color:var(--gold-light);text-shadow:0 2px 3px rgba(0,0,0,.45),0 0 14px rgba(240,217,153,.55);white-space:nowrap;}
+.flap-mono small{font-size:2.3rem;color:#FFF6DC;}
+.seal{position:absolute;top:-17px;left:50%;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;z-index:5;transition:opacity .4s ease;background:radial-gradient(circle at 35% 30%,#F6E3AE,var(--gold) 55%,#7E5E26);display:flex;align-items:center;justify-content:center;animation:sealGlow 2.2s ease-in-out infinite alternate;}
+.seal svg{width:32px;height:32px;}
+@keyframes sealGlow{0%{box-shadow:0 6px 16px rgba(0,0,0,.4),0 0 8px rgba(240,217,153,.3);}100%{box-shadow:0 6px 16px rgba(0,0,0,.4),0 0 26px rgba(240,217,153,.95);}}
+.envelope-wrapper.open .envelope-flap{transform:rotateX(180deg);z-index:1;filter:none;}
+.envelope-wrapper.open .seal{opacity:0;}
+.envelope-wrapper.gone{transform:translateY(160px) scale(.8);opacity:0;pointer-events:none;animation:none;}
+.envelope-text,.verse-hint{color:var(--cream);font-family:var(--font-title);font-size:1rem;letter-spacing:5px;text-transform:uppercase;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.8);}
+.envelope-text{position:relative;z-index:2;margin-top:50px;animation:pulseText 2s infinite;transition:opacity .5s ease;}
+@keyframes pulseText{0%,100%{opacity:.6;transform:translateY(0);}50%{opacity:1;transform:translateY(-3px);}}
+
+.verse-card{position:absolute;z-index:3;left:50%;top:50%;width:min(90vw,450px);padding:38px 30px 36px;text-align:center;cursor:pointer;background-color:var(--paper);background-image:var(--grain);border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(194,155,78,.6),inset 0 0 40px rgba(194,155,78,.15);opacity:0;pointer-events:none;transform:translate(-50%,-20%) scale(.45) rotate(-4deg);transition:transform 1.3s cubic-bezier(.2,.9,.2,1),opacity .9s ease;}
+.verse-card::before{content:'';position:absolute;inset:10px;border:1px solid rgba(194,155,78,.75);pointer-events:none;}
+.verse-card::after{content:'';position:absolute;inset:15px;border:1px solid rgba(194,155,78,.35);pointer-events:none;}
+.verse-card.show{opacity:1;pointer-events:auto;transform:translate(-50%,-53%) scale(1) rotate(0);}
+.verse-card .rose{width:66px;height:84px;}
+.verse-card h2{font-family:var(--font-script);font-size:clamp(2.6rem,11vw,3.2rem);line-height:1.2;margin:4px 0 10px;}
+.verse-card .verse{font-family:var(--font-hero);font-size:1.45rem;line-height:1.45;color:var(--royal);font-weight:500;}
+.verse-card .ref{font-family:var(--font-hero);font-style:italic;font-size:1.45rem;margin-top:16px;}
+.verse-hint{position:absolute;z-index:4;bottom:4vh;left:0;right:0;font-size:.8rem;letter-spacing:3px;opacity:0;transition:opacity 1s ease 1.4s;pointer-events:none;}
+.verse-hint.show{opacity:1;animation:pulseText 2s infinite 2.4s;}
+
+#audio-btn{position:fixed;bottom:25px;right:25px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red-dark));color:var(--gold-light);border:2px solid var(--gold);font-size:1.2rem;cursor:pointer;z-index:9000;display:none;align-items:center;justify-content:center;animation:sealGlow 2.5s ease-in-out infinite alternate;}
+#sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8500;}
+#invitation-content{visibility:hidden;opacity:0;transition:opacity 1.6s ease;}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 26px 80px;color:#fff;background-color:var(--night);background-image:var(--grain),var(--ballroom);}
+.hero::after{content:'';position:absolute;inset:18px;border:1px solid rgba(240,217,153,.6);border-radius:220px 220px 4px 4px;box-shadow:inset 0 0 40px rgba(240,217,153,.14);pointer-events:none;}
+.hero .rose{width:110px;height:140px;margin-bottom:14px;}
+.hero-pre{font-family:var(--font-hero);font-style:italic;font-size:1.6rem;letter-spacing:6px;text-transform:uppercase;margin-bottom:18px;color:var(--gold-light);}
+.hero-title{font-family:var(--font-hero);font-weight:300;font-size:clamp(2.8rem,11vw,7.5rem);line-height:1.05;letter-spacing:clamp(2px,1.2vw,7px);text-transform:uppercase;}
+.hero-title .amp{display:block;font-family:var(--font-script);font-size:clamp(3rem,9vw,5.5rem);text-transform:none;letter-spacing:0;margin:6px 0;color:var(--gold-light);-webkit-text-fill-color:var(--gold-light);}
+.hero-sub{font-family:var(--font-hero);font-size:1.5rem;letter-spacing:6px;margin-top:30px;text-transform:uppercase;color:var(--cream);}
+.hero-date{font-family:var(--font-hero);font-size:clamp(1.7rem,7vw,2.5rem);letter-spacing:5px;margin-top:8px;color:var(--gold-light);}
+.scroll-hint{position:absolute;bottom:34px;left:50%;color:var(--gold-light);font-size:1.4rem;animation:bounceDown 2s infinite;}
+@keyframes bounceDown{0%,100%{transform:translate(-50%,0);opacity:.6;}50%{transform:translate(-50%,10px);opacity:1;}}
+
+/* ===== TRÍPTICO ===== */
+.triptych-wrap{display:flex;justify-content:center;padding:30px 10px;position:relative;z-index:0;clip-path:inset(0);}
+.triptych-wrap::before{content:'';position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:url('assets/fondo.jpg') center/cover no-repeat,var(--night);}
+.invitation-container{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:1240px;width:100%;background-color:rgba(251,246,234,.82);background-image:var(--grain);box-shadow:0 25px 60px rgba(0,0,0,.45),0 0 0 6px var(--night),0 0 0 8px var(--gold);border-radius:4px;overflow:hidden;}
+.column{display:flex;flex-direction:column;align-items:center;padding:46px 22px;text-align:center;position:relative;overflow:hidden;}
+.column::after{content:'';position:absolute;inset:10px;border:1px solid rgba(194,155,78,.45);pointer-events:none;}
+.column:not(:last-child){border-right:1px dashed rgba(194,155,78,.6);}
+h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
+.divider{display:flex;align-items:center;justify-content:center;margin:24px 0;color:var(--red);width:100%;}
+.divider::before,.divider::after{content:"";height:2px;width:60px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 15px;}
+
+.btn{display:inline-block;color:var(--cream);padding:17px 30px;text-decoration:none;font-family:var(--font-title);font-size:1rem;letter-spacing:2px;border-radius:30px;margin-top:15px;border:1px solid var(--gold-light);cursor:pointer;background:var(--grain),linear-gradient(135deg,var(--red),var(--red-dark));position:relative;overflow:hidden;transition:transform .3s;animation:btnGlow 3s ease-in-out infinite alternate;}
+@keyframes btnGlow{0%{box-shadow:0 8px 20px rgba(94,15,29,.3),0 0 8px rgba(240,217,153,.15);}100%{box-shadow:0 8px 20px rgba(94,15,29,.3),0 0 24px rgba(240,217,153,.75);}}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(to right,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-25deg);animation:btnShine 3.2s infinite;}
+@keyframes btnShine{0%{left:-100%;}60%,100%{left:200%;}}
+.btn:hover{transform:translateY(-4px) scale(1.02);}
+
+.intro-text{font-family:var(--font-title);font-size:1.2rem;font-style:italic;letter-spacing:2px;color:var(--royal);}
+.couple-full{font-family:var(--font-hero);font-size:1.55rem;font-weight:600;line-height:1.35;color:var(--royal);margin-top:14px;}
+.couple-full span{display:block;font-family:var(--font-script);font-size:2rem;color:var(--red);font-weight:400;}
+.parents-section{font-size:1.1rem;line-height:1.6;width:100%;}
+.parents-section>div{margin-bottom:26px;}
+.parents-section b{font-family:var(--font-title);font-style:italic;font-size:1.15rem;color:var(--gold-dark);display:block;margin-bottom:8px;letter-spacing:1px;}
+.parents-names{font-family:var(--font-script);font-size:2rem;color:var(--royal);line-height:1.35;}
+.message-section h3{font-family:var(--font-script);font-size:clamp(2.4rem,9.5vw,3.3rem);}
+.message-section p{font-size:1.15rem;line-height:1.8;padding:0 12px;font-style:italic;}
+.save-date-title{font-family:var(--font-title);font-size:1.15rem;letter-spacing:3px;margin-top:40px;color:var(--gold-dark);text-transform:uppercase;}
+.save-date-date{font-family:var(--font-title);font-size:clamp(1.9rem,8vw,2.8rem);}
+
+.calendar-wrapper{width:100%;max-width:360px;margin:24px auto 0;padding:20px 12px;background:var(--paper);border:1px solid rgba(194,155,78,.6);border-radius:3px;box-shadow:0 12px 30px rgba(31,58,120,.14);}
+.calendar-month{font-family:var(--font-title);text-transform:uppercase;letter-spacing:3px;margin-bottom:16px;color:var(--royal);font-size:1.15rem;}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.calendar-header{color:var(--gold-dark);margin-bottom:6px;font-size:.75rem;font-style:italic;font-family:var(--font-title);}
+.calendar-day{padding:8px 0;font-size:.95rem;}
+.calendar-day.highlight{background:linear-gradient(135deg,var(--red),var(--red-dark));color:#fff;border-radius:50%;font-weight:bold;animation:ringPulse 2s infinite;}
+@keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(194,155,78,.8);}100%{box-shadow:0 0 0 13px rgba(194,155,78,0);}}
+
+#countdown-timer{margin:32px 0 16px;padding:24px 0;width:100%;display:flex;justify-content:center;gap:8px;border-top:1px solid rgba(194,155,78,.5);border-bottom:1px solid rgba(194,155,78,.5);}
+.cd-box{flex:1;max-width:76px;padding:12px 4px;background:var(--paper);border:1px solid rgba(194,155,78,.7);border-radius:3px;box-shadow:0 0 16px rgba(240,217,153,.45);}
+.cd-box b{display:block;font-family:var(--font-hero);font-size:2.1rem;font-weight:600;line-height:1;}
+.cd-box small{font-family:var(--font-title);font-size:.65rem;letter-spacing:2px;color:var(--royal);}
+
+.section-title{font-size:clamp(1.9rem,8vw,2.6rem);}
+.venue-name{font-family:var(--font-script);font-size:2.8rem;line-height:1.2;margin-bottom:8px;}
+.venue-time{font-family:var(--font-title);font-size:1.4rem;color:var(--royal);letter-spacing:3px;}
+.venue-address{font-size:.95rem;font-style:italic;line-height:1.6;margin-top:8px;}
+.map-container{width:100%;padding:8px;margin:18px 0 0;background:var(--paper);border:1px solid rgba(194,155,78,.6);border-radius:3px;box-shadow:0 15px 30px rgba(31,58,120,.18);}
+.map-container iframe{display:block;width:100%;height:270px;border:0;}
+.itinerary-list{text-align:left;width:100%;max-width:340px;margin:0 auto;font-family:var(--font-title);font-size:1.15rem;color:var(--royal);}
+.itinerary-list div{border-bottom:1px solid rgba(194,155,78,.4);padding:12px 0;display:flex;align-items:center;}
+.itinerary-list i{color:var(--red);width:30px;text-align:center;margin-right:8px;}
+.itinerary-list span{font-family:var(--font-body);font-style:italic;width:92px;font-size:1rem;}
+
+.dark-block{width:100%;padding:50px 24px;color:var(--cream);border-radius:4px;background:var(--grain),linear-gradient(160deg,var(--royal),var(--night));box-shadow:0 20px 50px rgba(0,0,0,.3),inset 0 0 0 8px var(--night),inset 0 0 0 9px rgba(240,217,153,.6);}
+.dark-title{font-family:var(--font-title);font-size:1.1rem;letter-spacing:3px;text-transform:uppercase;}
+.dress-style{font-family:var(--font-script);font-size:3.2rem;line-height:1.2;}
+.reserved-note{font-size:1.05rem;line-height:1.8;font-style:italic;}
+.swatch{display:block;width:58px;height:58px;margin:22px auto 8px;border-radius:50%;background:#0A0A0A;border:2px solid var(--gold-light);box-shadow:0 0 18px rgba(240,217,153,.6);}
+.paper-box{width:100%;padding:40px 24px;margin-top:40px;background:var(--paper);border:1px solid rgba(194,155,78,.55);border-radius:3px;box-shadow:0 12px 30px rgba(31,58,120,.12),inset 0 0 0 6px var(--paper),inset 0 0 0 7px rgba(194,155,78,.5);}
+.gift-title{font-family:var(--font-script);font-size:clamp(2.6rem,11vw,3.4rem);line-height:1.15;}
+.gift-icon{font-size:2.4rem;color:var(--red);margin:18px 0;}
+.gift-text{font-size:1.08rem;line-height:1.8;font-style:italic;}
+.paper-panel{width:100%;padding:36px 22px;margin-top:10px;background:var(--paper);border:1px solid rgba(194,155,78,.55);border-radius:3px;box-shadow:0 15px 35px rgba(31,58,120,.12),inset 0 0 0 6px var(--paper),inset 0 0 0 7px rgba(194,155,78,.45);}
+.form-group{margin-bottom:24px;text-align:left;}
+.form-group label{display:block;font-family:var(--font-title);font-size:1.15rem;color:var(--royal);font-style:italic;}
+.form-group input,.form-group select{width:100%;padding:10px 5px;background:transparent;border:none;border-bottom:1px solid rgba(31,58,120,.5);border-radius:0;font-family:var(--font-body);font-size:1.1rem;color:var(--text);outline:none;}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold);background:rgba(240,217,153,.25);}
+
+@media (max-width:992px){
+    .invitation-container{grid-template-columns:minmax(0,1fr);max-width:600px;}
+    .column:not(:last-child){border-right:none;border-bottom:1px dashed rgba(194,155,78,.6);}
+}
+@media (max-width:600px){
+    html{font-size:106.25%;}
+    .triptych-wrap{padding:16px 12px;}
+    .column{padding:40px 16px;}
+    .column::after{inset:6px;}
+    .verse-card{padding:30px 24px 28px;}
+    .verse-card .verse{font-size:1.3rem;}
+    #audio-btn{bottom:16px;right:16px;width:50px;height:50px;}
+}
+@media (max-height:680px){
+    .verse-card{padding:24px;}
+    .verse-card .rose{display:none;}
+    .verse-card h2{font-size:2.6rem;}
+    .verse-card .verse{font-size:1.2rem;}
+    .verse-hint{bottom:1.5vh;}
+}
+@media (max-width:380px){ .envelope-wrapper{scale:.85;} }
+@media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- Rosa original en SVG (se reutiliza con <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="rosa" viewBox="0 0 100 128">
+        <path d="M50 62 C52 82 47 100 50 124" fill="none" stroke="#4F6B35" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M49 92 C34 78 20 82 16 88 C28 101 41 100 49 92Z" fill="#5E7F3F"/>
+        <path d="M50 106 C63 91 78 94 84 99 C73 113 58 115 50 106Z" fill="#4F6B35"/>
+        <path d="M50 68 C22 68 12 46 17 25 C28 27 36 32 39 40 L61 40 C64 32 72 27 83 25 C88 46 78 68 50 68Z" fill="#8E1B2C"/>
+        <path d="M50 8 C68 9 80 24 76 43 C68 30 57 27 50 29 C43 27 32 30 24 43 C20 24 32 9 50 8Z" fill="#A92138"/>
+        <path d="M50 17 C63 18 70 30 66 42 C59 50 41 50 34 42 C30 30 37 18 50 17Z" fill="#6F1222"/>
+        <path d="M50 24 C59 25 61 36 53 39 C45 41 41 33 47 30 C51 28 55 32 52 34" fill="none" stroke="#D4475C" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 40 C29 59 45 62 60 55 C54 67 26 68 24 40Z" fill="#B52A42"/>
+        <path d="M76 40 C75 58 62 67 42 62 C58 60 70 54 76 40Z" fill="#A92138"/>
+        <path d="M18 27 C16 48 28 66 50 68 C72 66 84 48 82 27" fill="none" stroke="#F0D999" stroke-width="1" opacity=".7"/>
+    </symbol>
+</svg>
+
+<audio id="bg-audio" loop>
+    <source src="assets/song.mp3" type="audio/mpeg">
+</audio>
+<canvas id="sparkles"></canvas>
+
+<!-- SOBRE + TARJETA -->
+<div id="envelope-screen">
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Abrir invitación">
+        <div class="envelope-front"></div>
+        <div class="envelope-flap">
+            <div class="flap-mono"><span>Y</span><small>e</small><span>I</span></div>
+            <div class="seal"><svg viewBox="12 4 76 68"><use href="#rosa" width="100" height="128"/></svg></div>
+        </div>
+        <div class="envelope-body"></div>
+    </div>
+    <div class="envelope-text" id="envelope-text">Toca para abrir</div>
+
+    <div class="verse-card" id="verse-card" onclick="openInvitation()">
+        <svg class="rose"><use href="#rosa"/></svg>
+        <h2 class="shine-text">Nos casamos</h2>
+        <p class="verse">“Porque dos caminos se cruzaron, dos historias se unieron y dos corazones decidieron caminar juntos para siempre. Con mucha alegría te invitamos a celebrar el inicio de nuestra vida como esposos”</p>
+        <p class="ref shine-text">Yanira e Ivan</p>
+    </div>
+    <div class="verse-hint" id="verse-hint">Toca la tarjeta para continuar</div>
+</div>
+
+<button id="audio-btn" onclick="toggleAudio()" aria-label="Música"><i class="fa-solid fa-music" id="audio-icon"></i></button>
+
+<div id="invitation-content">
+
+    <section class="hero">
+        <div>
+            <svg class="rose fade-in float-subtle"><use href="#rosa"/></svg>
+            <p class="hero-pre fade-in">Nuestra boda</p>
+            <h1 class="hero-title fade-in"><span class="shine-light">Yanira</span><span class="amp">e</span><span class="shine-light">Ivan</span></h1>
+            <p class="hero-sub fade-in">Sábado</p>
+            <p class="hero-date fade-in">03 · 04 · 2027</p>
+        </div>
+        <div class="scroll-hint"><i class="fa-solid fa-chevron-down"></i></div>
+    </section>
+
+    <div class="triptych-wrap">
+        <div class="invitation-container">
+
+            <!-- ========== COLUMNA 1 ========== -->
+            <div class="column">
+                <p class="intro-text fade-in">Juntos con nuestras familias</p>
+                <p class="couple-full fade-in">Yanira Lizbeth Licon Ojeda<span>e</span>Ivan Gerardo Fernández Rico</p>
+                <div class="divider fade-in"><i class="fa-solid fa-heart float-subtle"></i></div>
+
+                <div class="parents-section">
+                    <div class="from-left">
+                        <b>Padres de la Novia</b>
+                        <div class="parents-names">José Antonio Villanueva Lara<br>Francisca Ojeda Moraga</div>
+                    </div>
+                    <div class="from-right">
+                        <b>Padres del Novio</b>
+                        <div class="parents-names">Juan Carlos Enríquez Zamora<br>Minerva Lizeth Rico López</div>
+                    </div>
+                    <div class="zoom-in">
+                        <b>Padrinos</b>
+                        <div class="parents-names">Esteban Becerra Valenzuela<br>Mayra Leticia Palomares Cortez</div>
+                    </div>
+                </div>
+
+                <div class="message-section fade-in">
+                    <div class="divider"><i class="fa-solid fa-ring"></i></div>
+                    <h3 class="shine-text">Acompáñanos</h3>
+                    <p>Queremos que sean parte de este día único en nuestras vidas.</p>
+                </div>
+
+                <div class="fade-in">
+                    <p class="save-date-title">Reserva la fecha</p>
+                    <div class="save-date-date shine-text">03 &bull; 04 &bull; 2027</div>
+                </div>
+
+                <div class="calendar-wrapper fade-in">
+                    <div class="calendar-month">Abril 2027</div>
+                    <div class="calendar-grid calendar-header">
+                        <div>DOM</div><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div>
+                    </div>
+                    <div class="calendar-grid" id="calendar-days"></div>
+                </div>
+
+                <div id="countdown-timer" class="fade-in">
+                    <div class="cd-box"><b class="shine-text" id="dias">00</b><small>DÍAS</small></div>
+                    <div class="cd-box"><b class="shine-text" id="horas">00</b><small>HRS</small></div>
+                    <div class="cd-box"><b class="shine-text" id="minutos">00</b><small>MIN</small></div>
+                    <div class="cd-box"><b class="shine-text" id="segundos">00</b><small>SEG</small></div>
+                </div>
+
+                <button type="button" onclick="downloadICS()" class="btn fade-in"><i class="fa-regular fa-calendar-plus"></i> AGREGAR AL CALENDARIO</button>
+            </div>
+
+            <!-- ========== COLUMNA 2 ========== -->
+            <div class="column">
+                <h2 class="section-title fade-in shine-text">CEREMONIA</h2>
+                <p class="intro-text fade-in">Religiosa</p>
+                <div class="divider fade-in"><i class="fa-solid fa-church float-subtle"></i></div>
+                <div class="venue-name fade-in shine-text">Parroquia de Santa María de Gracia</div>
+                <p class="venue-time fade-in">5:30 PM</p>
+                <p class="venue-address fade-in">Av. Casa Blanca 161, Villafontana,<br>21180 Mexicali, B.C.</p>
+                <div class="map-container zoom-in">
+                    <iframe title="Mapa de la ceremonia" src="https://maps.google.com/maps?q=Parroquia%20de%20Santa%20Mar%C3%ADa%20de%20Gracia%2C%20Av.%20Casa%20Blanca%20161%2C%20Villafontana%2C%2021180%20Mexicali%2C%20B.C.&output=embed" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <a class="btn fade-in" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Parroquia%20de%20Santa%20Mar%C3%ADa%20de%20Gracia%2C%20Av.%20Casa%20Blanca%20161%2C%20Villafontana%2C%2021180%20Mexicali%2C%20B.C."><i class="fa-solid fa-map-location-dot"></i> ABRIR EN GOOGLE MAPS</a>
+
+                <h2 class="section-title fade-in shine-text" style="margin-top:56px;">RECEPCIÓN</h2>
+                <div class="divider fade-in"><i class="fa-solid fa-champagne-glasses float-subtle"></i></div>
+                <div class="venue-name fade-in shine-text">Florencia Salón de Eventos</div>
+                <p class="venue-time fade-in">8:00 PM</p>
+                <p class="venue-address fade-in">Plaza Fimbres, Blvd. Benito Juárez 1990,<br>Jardines del Valle, 21260 Mexicali, B.C.</p>
+                <div class="map-container zoom-in">
+                    <iframe title="Mapa de la recepción" src="https://maps.google.com/maps?q=Florencia%20Sal%C3%B3n%20de%20Eventos%2C%20Plaza%20Fimbres%2C%20Blvd.%20Benito%20Ju%C3%A1rez%201990%2C%20Jardines%20del%20Valle%2C%2021260%20Mexicali%2C%20B.C.&output=embed" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <a class="btn fade-in" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Florencia%20Sal%C3%B3n%20de%20Eventos%2C%20Plaza%20Fimbres%2C%20Blvd.%20Benito%20Ju%C3%A1rez%201990%2C%20Jardines%20del%20Valle%2C%2021260%20Mexicali%2C%20B.C."><i class="fa-solid fa-map-location-dot"></i> ABRIR EN GOOGLE MAPS</a>
+
+                <h2 class="section-title fade-in shine-text" style="margin-top:56px;">ITINERARIO</h2>
+                <div class="divider fade-in"><i class="fa-regular fa-clock float-subtle"></i></div>
+                <div class="itinerary-list fade-in">
+                    <div><i class="fa-solid fa-church"></i><span>5:30 PM</span> Misa</div>
+                    <div><i class="fa-solid fa-champagne-glasses"></i><span>8:00 PM</span> Recepción</div>
+                    <div><i class="fa-solid fa-heart"></i><span>8:30 PM</span> Vals</div>
+                    <div><i class="fa-solid fa-utensils"></i><span>9:00 PM</span> Cena</div>
+                </div>
+            </div>
+
+            <!-- ========== COLUMNA 3 ========== -->
+            <div class="column">
+                <div class="dark-block fade-in">
+                    <p class="dark-title shine-light">Código de vestimenta</p>
+                    <div class="divider"><i class="fa-solid fa-user-tie float-subtle" style="color:var(--gold-light);"></i></div>
+                    <p class="dress-style shine-light">Elegante y Clásica</p>
+                    <p class="reserved-note">Queremos que este día sea inolvidable y nos haría mucha ilusión que nos acompañen con nuestro código de vestimenta:</p>
+                    <span class="swatch"></span>
+                    <p class="dark-title shine-light">Todos de negro</p>
+                </div>
+
+                <div class="paper-box fade-in">
+                    <h2 class="gift-title shine-text">Lluvia de Sobres</h2>
+                    <div class="gift-icon float-subtle"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <p class="gift-text">Su presencia es nuestro mejor regalo, pero si desean tener un detalle con nosotros para nuestra nueva vida, contaremos con lluvia de sobres en la recepción.</p>
+                </div>
+
+                <div class="fade-in" style="width:100%;margin-top:54px;">
+                    <h2 class="shine-text" style="font-size:clamp(2rem,8vw,2.6rem);">ASISTENCIA</h2>
+                    <div class="divider"><i class="fa-regular fa-calendar-check float-subtle"></i></div>
+                    <div class="paper-panel">
+                        <p style="font-family:var(--font-title);font-size:1.15rem;margin-bottom:24px;color:var(--royal);">Favor de confirmar antes del:<br><b class="shine-text" style="font-size:1.7rem;display:inline-block;margin-top:5px;">03/03/2027</b></p>
+                        <form onsubmit="sendRSVP(); return false;">
+                            <div class="form-group"><label for="rsvpNombre">Nombre(s):</label><input type="text" id="rsvpNombre" placeholder="Ej. Juan"></div>
+                            <div class="form-group"><label for="rsvpApellido">Apellido(s):</label><input type="text" id="rsvpApellido" placeholder="Ej. Pérez"></div>
+                            <div class="form-group">
+                                <label for="rsvpAsistencia">¿Asistirás?:</label>
+                                <select id="rsvpAsistencia">
+                                    <option value="">Selecciona una opción</option>
+                                    <option>¡Sí, ahí estaré!</option>
+                                    <option>Lamentablemente no podré asistir</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn" style="width:100%;"><i class="fa-brands fa-whatsapp"></i> CONFIRMAR ASISTENCIA</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="dark-block fade-in" style="margin-top:54px;">
+                    <svg class="rose float-subtle"><use href="#rosa"/></svg>
+                    <h3 class="shine-light" style="font-family:var(--font-script);font-size:clamp(2.8rem,12vw,4.2rem);">¡Gracias!</h3>
+                    <p class="reserved-note">No podemos esperar para celebrar este gran día con ustedes.</p>
+                    <p class="dress-style shine-light" style="font-size:2.4rem;margin-top:16px;">Yanira e Ivan</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+const telefonoWhatsApp = "526866021398";
+// Mexicali en abril usa horario de verano (UTC-7)
+const fechaBoda = new Date("2027-04-03T17:30:00-07:00").getTime();
+
+const audio = document.getElementById('bg-audio');
+const audioIcon = document.getElementById('audio-icon');
+const audioBtn = document.getElementById('audio-btn');
+let step = 0;
+
+function setIcon(playing) {
+    audioIcon.classList.toggle('fa-pause', playing);
+    audioIcon.classList.toggle('fa-music', !playing);
+}
+function toggleAudio() {
+    if (audio.paused) audio.play().then(() => setIcon(true)).catch(() => {});
+    else { audio.pause(); setIcon(false); }
+}
+
+function openEnvelope() {
+    if (step !== 0) return;
+    step = 1;
+    const env = document.getElementById('envelope');
+    env.classList.add('open');
+    document.getElementById('envelope-text').style.opacity = '0';
+    audio.play().then(() => setIcon(true)).catch(() => {});
+    startParticles();
+    setTimeout(() => env.classList.add('gone'), 1000);
+    setTimeout(() => {
+        document.getElementById('verse-card').classList.add('show');
+        document.getElementById('verse-hint').classList.add('show');
+        step = 2;
+    }, 1300);
+}
+document.getElementById('envelope').addEventListener('keydown', e => { if (e.key === 'Enter') openEnvelope(); });
+
+function openInvitation() {
+    if (step !== 2) return;
+    step = 3;
+    const screen = document.getElementById('envelope-screen');
+    const content = document.getElementById('invitation-content');
+    const card = document.getElementById('verse-card');
+    card.style.transform = 'translate(-50%, -70%) scale(1.08)';
+    card.style.opacity = '0';
+    document.getElementById('verse-hint').style.display = 'none';
+    setTimeout(() => {
+        screen.style.opacity = '0';
+        content.style.visibility = 'visible';
+        content.style.opacity = '1';
+        document.body.classList.remove('locked');
+        window.scrollTo(0, 0);
+        audioBtn.style.display = 'flex';
+        setTimeout(() => { screen.style.display = 'none'; }, 1300);
+    }, 600);
+}
+
+// Calendario: abril 2027 empieza en jueves
+(function () {
+    let html = '<div></div>'.repeat(4);
+    for (let d = 1; d <= 30; d++) html += `<div class="calendar-day${d === 3 ? ' highlight' : ''}">${d}</div>`;
+    document.getElementById('calendar-days').innerHTML = html;
+})();
+
+// Animaciones al hacer scroll
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in, .from-left, .from-right, .zoom-in').forEach(el => observer.observe(el));
+
+// Cuenta atrás
+let timer;
+function tick() {
+    const dist = fechaBoda - Date.now();
+    if (dist <= 0) {
+        clearInterval(timer);
+        const hoy = Date.now() - fechaBoda < 86400000;
+        document.getElementById('countdown-timer').innerHTML = `<span class="shine-text" style="font-family:var(--font-title);font-size:1.6rem;">${hoy ? '¡HOY ES EL GRAN DÍA!' : '¡YA SOMOS ESPOSOS!'}</span>`;
+        return;
+    }
+    const pad = n => String(n).padStart(2, '0');
+    document.getElementById('dias').textContent = pad(Math.floor(dist / 86400000));
+    document.getElementById('horas').textContent = pad(Math.floor(dist % 86400000 / 3600000));
+    document.getElementById('minutos').textContent = pad(Math.floor(dist % 3600000 / 60000));
+    document.getElementById('segundos').textContent = pad(Math.floor(dist % 60000 / 1000));
+}
+timer = setInterval(tick, 1000);
+tick();
+
+// Polvo dorado + pétalos de rosa
+let particlesOn = false;
+function startParticles() {
+    if (particlesOn || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    particlesOn = true;
+    const c = document.getElementById('sparkles'), ctx = c.getContext('2d');
+    let W, H;
+    const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+    resize(); addEventListener('resize', resize);
+    const small = innerWidth < 600;
+    const dust = Array.from({ length: small ? 26 : 50 }, () => ({
+        x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2 + .6,
+        vy: -(Math.random() * .35 + .1), vx: (Math.random() - .5) * .25,
+        t: Math.random() * 6.28, s: Math.random() * .03 + .012
+    }));
+    const petals = Array.from({ length: small ? 7 : 14 }, () => ({
+        x: Math.random() * W, y: Math.random() * H, r: Math.random() * 5 + 5,
+        vy: Math.random() * .6 + .35, a: Math.random() * 6.28, va: (Math.random() - .5) * .025
+    }));
+    (function loop() {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of dust) {
+            p.x += p.vx; p.y += p.vy; p.t += p.s;
+            if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+            const a = (Math.sin(p.t) + 1) / 2 * .8 + .1;
+            const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+            g.addColorStop(0, `rgba(255,232,170,${a})`);
+            g.addColorStop(1, 'rgba(240,217,153,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.29); ctx.fill();
+        }
+        for (const p of petals) {
+            p.y += p.vy; p.a += p.va; p.x += Math.sin(p.a) * .6;
+            if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+            ctx.save();
+            ctx.translate(p.x, p.y); ctx.rotate(p.a);
+            ctx.fillStyle = 'rgba(169,33,56,.75)';
+            ctx.beginPath();
+            ctx.moveTo(0, p.r);
+            ctx.bezierCurveTo(-p.r * 1.3, 0, -p.r * .6, -p.r, 0, -p.r * .5);
+            ctx.bezierCurveTo(p.r * .6, -p.r, p.r * 1.3, 0, 0, p.r);
+            ctx.fill();
+            ctx.restore();
+        }
+        requestAnimationFrame(loop);
+    })();
+}
+
+// RSVP por WhatsApp
+function sendRSVP() {
+    const nombre = document.getElementById('rsvpNombre').value.trim();
+    const apellido = document.getElementById('rsvpApellido').value.trim();
+    const asistencia = document.getElementById('rsvpAsistencia').value;
+    if (!nombre || !apellido || !asistencia) {
+        alert('Por favor, completa tu nombre, apellido y estado de asistencia.');
+        return;
+    }
+    const mensaje = `Hola, soy *${nombre} ${apellido}*.\n\nQuiero confirmar mi respuesta a la boda de Yanira e Ivan:\n*${asistencia}*`;
+    window.open(`https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(mensaje)}`, '_blank');
+}
+
+// Archivo de calendario (horas en UTC)
+function downloadICS() {
+    const cal = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invytia//Boda Yanira e Ivan//ES', 'BEGIN:VEVENT',
+        'UID:boda-yanira-ivan-20270403@invytia', 'DTSTAMP:20261221T000000Z',
+        'DTSTART:20270404T003000Z', 'DTEND:20270404T080000Z',
+        'SUMMARY:Boda de Yanira e Ivan',
+        'LOCATION:Parroquia de Santa María de Gracia\\, Av. Casa Blanca 161\\, Mexicali\\, B.C.',
+        'DESCRIPTION:Misa 5:30 PM. Recepción 8:00 PM en Florencia Salón de Eventos.',
+        'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const url = URL.createObjectURL(new Blob([cal], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'Boda_Yanira_e_Ivan.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+}
+</script>
+</body>
+</html>
