@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invytia//Boda Lizbeth y Gerardo//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:boda-lizbeth-gerardo-20270403@invytia
+DTSTAMP:20261225T000000Z
+DTSTART:20270404T003000Z
+DTEND:20270404T080000Z
+SUMMARY:Boda de Lizbeth y Gerardo
+LOCATION:Parroquia de Santa María de Gracia\, Av. Casa Blanca 161\, Villa
+ fontana\, 21180 Mexicali\, B.C.
+DESCRIPTION:Misa 5:30 PM. Recepción 8:00 PM en Florencia Salón de Evento
+ s\, Plaza Fimbres\, Blvd. Benito Juárez 1990\, Mexicali\, B.C.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Boda de Lizbeth y Gerardo
+END:VALARM
+END:VEVENT
+END:VCALENDAR
