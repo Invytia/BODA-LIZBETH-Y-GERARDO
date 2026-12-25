@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boda de Yanira e Ivan · 03.04.2027</title>
+<title>Boda de Lizbeth y Gerardo · 03.04.2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Pinyon+Script&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -76,6 +76,14 @@ body.locked{overflow:hidden;height:100vh;}
 #audio-btn{position:fixed;bottom:25px;right:25px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red-dark));color:var(--gold-light);border:2px solid var(--gold);font-size:1.2rem;cursor:pointer;z-index:9000;display:none;align-items:center;justify-content:center;animation:sealGlow 2.5s ease-in-out infinite alternate;}
 #sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8500;}
 #invitation-content{visibility:hidden;opacity:0;transition:opacity 1.6s ease;}
+
+/* ===== FOTOS (se muestran completas, sin recortes) ===== */
+.photo{width:100%;max-width:420px;margin:34px auto;padding:8px;background:var(--paper);border:1px solid rgba(194,155,78,.7);border-radius:3px;box-shadow:0 15px 30px rgba(31,58,120,.2);flex-shrink:0;}
+.photo img{display:block;width:100%;height:auto;min-height:60px;}
+
+/* ===== BOTONES DE CALENDARIO ===== */
+.calendar-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px;width:100%;}
+.calendar-buttons-title{width:100%;font-family:var(--font-title);font-size:1.05rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dark);}
 
 /* ===== HERO ===== */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 26px 80px;color:#fff;background-color:var(--night);background-image:var(--grain),var(--ballroom);}
@@ -211,7 +219,7 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
     <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Abrir invitación">
         <div class="envelope-front"></div>
         <div class="envelope-flap">
-            <div class="flap-mono"><span>Y</span><small>e</small><span>I</span></div>
+            <div class="flap-mono"><span>L</span><small>y</small><span>G</span></div>
             <div class="seal"><svg viewBox="12 4 76 68"><use href="#rosa" width="100" height="128"/></svg></div>
         </div>
         <div class="envelope-body"></div>
@@ -222,7 +230,7 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
         <svg class="rose"><use href="#rosa"/></svg>
         <h2 class="shine-text">Nos casamos</h2>
         <p class="verse">“Porque dos caminos se cruzaron, dos historias se unieron y dos corazones decidieron caminar juntos para siempre. Con mucha alegría te invitamos a celebrar el inicio de nuestra vida como esposos”</p>
-        <p class="ref shine-text">Yanira e Ivan</p>
+        <p class="ref shine-text">Lizbeth y Gerardo</p>
     </div>
     <div class="verse-hint" id="verse-hint">Toca la tarjeta para continuar</div>
 </div>
@@ -235,7 +243,7 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
         <div>
             <svg class="rose fade-in float-subtle"><use href="#rosa"/></svg>
             <p class="hero-pre fade-in">Nuestra boda</p>
-            <h1 class="hero-title fade-in"><span class="shine-light">Yanira</span><span class="amp">e</span><span class="shine-light">Ivan</span></h1>
+            <h1 class="hero-title fade-in"><span class="shine-light">Lizbeth</span><span class="amp">y</span><span class="shine-light">Gerardo</span></h1>
             <p class="hero-sub fade-in">Sábado</p>
             <p class="hero-date fade-in">03 · 04 · 2027</p>
         </div>
@@ -250,6 +258,10 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
                 <p class="intro-text fade-in">Juntos con nuestras familias</p>
                 <p class="couple-full fade-in">Yanira Lizbeth Licon Ojeda<span>e</span>Ivan Gerardo Fernández Rico</p>
                 <div class="divider fade-in"><i class="fa-solid fa-heart float-subtle"></i></div>
+
+                <figure class="photo zoom-in">
+                    <img src="assets/1.jpg" alt="Lizbeth y Gerardo, foto 1" loading="lazy" onerror="this.parentElement.remove()">
+                </figure>
 
                 <div class="parents-section">
                     <div class="from-left">
@@ -266,6 +278,10 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
                     </div>
                 </div>
 
+                <figure class="photo zoom-in">
+                    <img src="assets/2.jpg" alt="Lizbeth y Gerardo, foto 2" loading="lazy" onerror="this.parentElement.remove()">
+                </figure>
+
                 <div class="message-section fade-in">
                     <div class="divider"><i class="fa-solid fa-ring"></i></div>
                     <h3 class="shine-text">Acompáñanos</h3>
@@ -276,6 +292,10 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
                     <p class="save-date-title">Reserva la fecha</p>
                     <div class="save-date-date shine-text">03 &bull; 04 &bull; 2027</div>
                 </div>
+
+                <figure class="photo zoom-in">
+                    <img src="assets/3.jpg" alt="Lizbeth y Gerardo, foto 3" loading="lazy" onerror="this.parentElement.remove()">
+                </figure>
 
                 <div class="calendar-wrapper fade-in">
                     <div class="calendar-month">Abril 2027</div>
@@ -292,7 +312,11 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
                     <div class="cd-box"><b class="shine-text" id="segundos">00</b><small>SEG</small></div>
                 </div>
 
-                <button type="button" onclick="downloadICS()" class="btn fade-in"><i class="fa-regular fa-calendar-plus"></i> AGREGAR AL CALENDARIO</button>
+                <div class="calendar-buttons fade-in">
+                    <p class="calendar-buttons-title">Agregar al calendario</p>
+                    <a class="btn" href="assets/boda.ics" type="text/calendar"><i class="fa-brands fa-apple"></i> IPHONE</a>
+                    <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda%20de%20Lizbeth%20y%20Gerardo&amp;dates=20270404T003000Z/20270404T080000Z&amp;details=Misa%205%3A30%20PM.%20Recepci%C3%B3n%208%3A00%20PM%20en%20Florencia%20Sal%C3%B3n%20de%20Eventos%2C%20Plaza%20Fimbres%2C%20Blvd.%20Benito%20Ju%C3%A1rez%201990%2C%20Mexicali%2C%20B.C.&amp;location=Parroquia%20de%20Santa%20Mar%C3%ADa%20de%20Gracia%2C%20Av.%20Casa%20Blanca%20161%2C%20Villafontana%2C%2021180%20Mexicali%2C%20B.C.&amp;ctz=America/Tijuana"><i class="fa-brands fa-android"></i> ANDROID</a>
+                </div>
             </div>
 
             <!-- ========== COLUMNA 2 ========== -->
@@ -308,6 +332,10 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
                 </div>
                 <a class="btn fade-in" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Parroquia%20de%20Santa%20Mar%C3%ADa%20de%20Gracia%2C%20Av.%20Casa%20Blanca%20161%2C%20Villafontana%2C%2021180%20Mexicali%2C%20B.C."><i class="fa-solid fa-map-location-dot"></i> ABRIR EN GOOGLE MAPS</a>
 
+                <figure class="photo zoom-in">
+                    <img src="assets/4.jpg" alt="Lizbeth y Gerardo, foto 4" loading="lazy" onerror="this.parentElement.remove()">
+                </figure>
+
                 <h2 class="section-title fade-in shine-text" style="margin-top:56px;">RECEPCIÓN</h2>
                 <div class="divider fade-in"><i class="fa-solid fa-champagne-glasses float-subtle"></i></div>
                 <div class="venue-name fade-in shine-text">Florencia Salón de Eventos</div>
@@ -318,6 +346,10 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
                 </div>
                 <a class="btn fade-in" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Florencia%20Sal%C3%B3n%20de%20Eventos%2C%20Plaza%20Fimbres%2C%20Blvd.%20Benito%20Ju%C3%A1rez%201990%2C%20Jardines%20del%20Valle%2C%2021260%20Mexicali%2C%20B.C."><i class="fa-solid fa-map-location-dot"></i> ABRIR EN GOOGLE MAPS</a>
 
+                <figure class="photo zoom-in">
+                    <img src="assets/5.jpg" alt="Lizbeth y Gerardo, foto 5" loading="lazy" onerror="this.parentElement.remove()">
+                </figure>
+
                 <h2 class="section-title fade-in shine-text" style="margin-top:56px;">ITINERARIO</h2>
                 <div class="divider fade-in"><i class="fa-regular fa-clock float-subtle"></i></div>
                 <div class="itinerary-list fade-in">
@@ -326,6 +358,10 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
                     <div><i class="fa-solid fa-heart"></i><span>8:30 PM</span> Vals</div>
                     <div><i class="fa-solid fa-utensils"></i><span>9:00 PM</span> Cena</div>
                 </div>
+
+                <figure class="photo zoom-in">
+                    <img src="assets/6.jpg" alt="Lizbeth y Gerardo, foto 6" loading="lazy" onerror="this.parentElement.remove()">
+                </figure>
             </div>
 
             <!-- ========== COLUMNA 3 ========== -->
@@ -339,11 +375,19 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
                     <p class="dark-title shine-light">Todos de negro</p>
                 </div>
 
+                <figure class="photo zoom-in">
+                    <img src="assets/7.jpg" alt="Lizbeth y Gerardo, foto 7" loading="lazy" onerror="this.parentElement.remove()">
+                </figure>
+
                 <div class="paper-box fade-in">
                     <h2 class="gift-title shine-text">Lluvia de Sobres</h2>
                     <div class="gift-icon float-subtle"><i class="fa-solid fa-envelope-open-text"></i></div>
                     <p class="gift-text">Su presencia es nuestro mejor regalo, pero si desean tener un detalle con nosotros para nuestra nueva vida, contaremos con lluvia de sobres en la recepción.</p>
                 </div>
+
+                <figure class="photo zoom-in">
+                    <img src="assets/8.jpg" alt="Lizbeth y Gerardo, foto 8" loading="lazy" onerror="this.parentElement.remove()">
+                </figure>
 
                 <div class="fade-in" style="width:100%;margin-top:54px;">
                     <h2 class="shine-text" style="font-size:clamp(2rem,8vw,2.6rem);">ASISTENCIA</h2>
@@ -366,12 +410,20 @@ h2,h3{font-family:var(--font-title);font-weight:400;color:var(--royal);}
                     </div>
                 </div>
 
+                <figure class="photo zoom-in">
+                    <img src="assets/9.jpg" alt="Lizbeth y Gerardo, foto 9" loading="lazy" onerror="this.parentElement.remove()">
+                </figure>
+
                 <div class="dark-block fade-in" style="margin-top:54px;">
                     <svg class="rose float-subtle"><use href="#rosa"/></svg>
                     <h3 class="shine-light" style="font-family:var(--font-script);font-size:clamp(2.8rem,12vw,4.2rem);">¡Gracias!</h3>
                     <p class="reserved-note">No podemos esperar para celebrar este gran día con ustedes.</p>
-                    <p class="dress-style shine-light" style="font-size:2.4rem;margin-top:16px;">Yanira e Ivan</p>
+                    <p class="dress-style shine-light" style="font-size:2.4rem;margin-top:16px;">Lizbeth y Gerardo</p>
                 </div>
+
+                <figure class="photo zoom-in">
+                    <img src="assets/10.jpg" alt="Lizbeth y Gerardo, foto 10" loading="lazy" onerror="this.parentElement.remove()">
+                </figure>
             </div>
 
         </div>
@@ -523,23 +575,8 @@ function sendRSVP() {
         alert('Por favor, completa tu nombre, apellido y estado de asistencia.');
         return;
     }
-    const mensaje = `Hola, soy *${nombre} ${apellido}*.\n\nQuiero confirmar mi respuesta a la boda de Yanira e Ivan:\n*${asistencia}*`;
+    const mensaje = `Hola, soy *${nombre} ${apellido}*.\n\nQuiero confirmar mi respuesta a la boda de Lizbeth y Gerardo:\n*${asistencia}*`;
     window.open(`https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(mensaje)}`, '_blank');
-}
-
-// Archivo de calendario (horas en UTC)
-function downloadICS() {
-    const cal = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invytia//Boda Yanira e Ivan//ES', 'BEGIN:VEVENT',
-        'UID:boda-yanira-ivan-20270403@invytia', 'DTSTAMP:20261221T000000Z',
-        'DTSTART:20270404T003000Z', 'DTEND:20270404T080000Z',
-        'SUMMARY:Boda de Yanira e Ivan',
-        'LOCATION:Parroquia de Santa María de Gracia\\, Av. Casa Blanca 161\\, Mexicali\\, B.C.',
-        'DESCRIPTION:Misa 5:30 PM. Recepción 8:00 PM en Florencia Salón de Eventos.',
-        'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    const url = URL.createObjectURL(new Blob([cal], { type: 'text/calendar;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url; a.download = 'Boda_Yanira_e_Ivan.ics';
-    document.body.appendChild(a); a.click(); a.remove();
 }
 </script>
 </body>
